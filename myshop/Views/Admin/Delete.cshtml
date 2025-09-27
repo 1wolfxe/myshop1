@@ -1,0 +1,63 @@
+﻿@model AdminUser
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete Adminuser</h1>
+
+<form method="post"
+      asp-action="Delete">
+
+    <div class="mb-3">
+        <label for="User">User</label>
+        <input type="text"
+               asp-for="User"
+               name="User"
+               disabled
+               class="form-control" />
+        
+    </div>
+    <div class="mb-3">
+        <label for="Email">Email</label>
+        <input type="email"
+               asp-for="Email"
+               name="Email"
+              disabled class="form-control" />
+        <span asp-validation-for="Email"
+              class="text-danger"></span>
+    </div>
+
+
+
+    <div class="mb-3">
+        <label for="Password">Password</label>
+        <input type="password"
+            asp-for="Password" 
+            name="Password"
+            disabled
+            class="form-control" />
+        
+    </div>
+    <div class="mb-3">
+        <label for="DepartmentId">Department</label>
+        <select asp-for="DepartmentId"
+                disabled class="form-control"
+                asp-items="@ViewBag.departments">
+            <option value="0"
+                    disabled selected>Select Department</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="AdminCategroys">AdminCategroy</label>
+        <select asp-for="AdminCategroyId"
+               disabled class="form-control"
+                asp-items="@ViewBag.Admincat">
+            <option value="0"
+                    disabled selected>Select AdminCategroys</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-outline-primary">Save</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+
+</form>

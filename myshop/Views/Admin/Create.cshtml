@@ -1,0 +1,63 @@
+﻿@model AdminUser
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create Adminuser</h1>
+
+<form method="post" asp-action="Create">
+
+    <div class="mb-3">
+        <label for="User">User</label>
+        <input type="text"
+            asp-for="User"
+            name="User"
+            class="form-control" />
+        <span asp-validation-for="User"
+        class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label for="Email">Email</label>
+        <input type="email"
+               asp-for="Email"
+               name="Email"
+               class="form-control" />
+        <span asp-validation-for="Email"
+              class="text-danger"></span>
+    </div>
+
+
+
+    <div class="mb-3">
+        <label for="Password">Password</label>
+        <input type="password"
+            asp-for="Password" 
+            name="Password"
+            class="form-control" />
+        <span asp-validation-for="Password"
+        class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label for="DepartmentId">Department</label>
+        <select asp-for="DepartmentId"
+                class="form-control"
+                asp-items="@ViewBag.departments">
+            <option value="0"
+                    disabled selected>Select Department</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="AdminCategroys">AdminCategroy</label>
+        <select asp-for="AdminCategroyId"
+                class="form-control"
+                asp-items="@ViewBag.Admincat">
+            <option value="0"
+                    disabled selected>Select AdminCategroys</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-outline-primary">Save</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+
+</form>
